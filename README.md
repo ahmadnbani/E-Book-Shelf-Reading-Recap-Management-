@@ -4,64 +4,57 @@
 
 ## Description
 
-**E-Book Shelf & Reading Recap Management** merupakan aplikasi pengelolaan koleksi buku digital yang dirancang untuk membantu pengguna mengorganisasi buku berdasarkan rak dan genre, sekaligus memantau aktivitas serta perkembangan membaca mereka.
+**E-Book Shelf & Reading Recap Management** merupakan aplikasi pengelolaan koleksi buku digital yang membantu pengguna mengorganisasi ebook berdasarkan rak dan genre, sekaligus memantau perkembangan membaca.
 
-Terinspirasi dari konsep Spotify Wrapped, aplikasi ini menghadirkan fitur **Reading Recap** yang merangkum kebiasaan membaca pengguna ke dalam statistik dan informasi menarik. Pengguna dapat mengetahui jumlah halaman yang telah dibaca, genre yang paling sering dibaca, jumlah buku yang diselesaikan, hingga gambaran perjalanan membaca mereka.
-
-Dengan begitu, pengguna tidak hanya dapat mengelola koleksi buku digital, tetapi juga mengenali kebiasaan membaca dan melihat perkembangan diri mereka melalui data yang tersimpan.
+Terinspirasi dari Spotify Wrapped, aplikasi ini menghadirkan fitur **Reading Recap** untuk merangkum kebiasaan membaca melalui statistik koleksi. Selain itu, terdapat fitur Reading Challenge, Persona Pembaca, dan Rekomendasi Bacaan untuk memberikan pengalaman membaca yang lebih menarik.
 
 ## Main Features
 
-- **Shelf Management**  
-  Mengelola rak buku digital sebagai tempat untuk mengorganisasi berbagai koleksi buku berdasarkan kategori atau preferensi pengguna.
-
-- **Book Management**  
-  Menambahkan, menghapus, mencari, dan mengelola informasi buku yang tersimpan di dalam rak.
+- **Shelf & Book Management**  
+  Mengelola rak dan koleksi ebook, mulai dari menambah, mengubah, menghapus, hingga memindahkan ebook antar-rak.
 
 - **Genre Classification**  
-  Mengelompokkan buku berdasarkan genre sehingga koleksi lebih terstruktur dan mudah ditemukan.
+  Mengelompokkan ebook berdasarkan genre agar koleksi lebih terorganisasi.
 
 - **Reading Progress Tracking**  
-  Mencatat perkembangan membaca, termasuk jumlah halaman yang telah dibaca dan progres setiap buku.
+  Memantau halaman yang telah dibaca serta status ebook, mulai dari Belum Dibaca, Sedang Dibaca, hingga Selesai.
 
 - **Reading Recap**  
-  Menampilkan rangkuman aktivitas membaca pengguna, seperti total halaman yang dibaca, jumlah buku yang diselesaikan, genre terfavorit, dan statistik membaca lainnya.
+  Menampilkan statistik membaca, seperti total halaman, jumlah ebook selesai, genre terfavorit, penulis terbanyak, dan ebook dengan rating tertinggi.
+
+- **Reading Challenge**  
+  Membantu pengguna mencapai target membaca dalam periode tertentu melalui perhitungan progres, evaluasi target, dan rekomendasi Quick Win.
+
+- **Reader Persona & Recommendation**  
+  Mengidentifikasi tipe pembaca berdasarkan kebiasaan membaca serta memberikan rekomendasi ebook sesuai genre dan penulis favorit.
 
 ## Data Structure
 
-Aplikasi ini mengimplementasikan **Multi Linked List (MLL)** sebagai struktur data utama.
+Aplikasi ini menggunakan **Multi Linked List (MLL)** dengan relasi Parent-Child satu ke banyak (1 to N).
 
-Hubungan antar-elemen dalam aplikasi terdiri dari:
+- **Parent: Shelf (Rak)**  
+  Menyimpan informasi rak, seperti ID, nama, deskripsi, jumlah ebook, dan kapasitas.
 
-- **Parent: Shelf**  
-  Berperan sebagai induk yang merepresentasikan rak buku. Satu rak dapat memiliki banyak buku dan menampung berbagai genre.
+- **Child: Book (Ebook)**  
+  Menyimpan informasi ebook, seperti judul, penulis, genre, deskripsi, jumlah halaman, progres membaca, rating, dan status.
 
-- **Child: Book**  
-  Berperan sebagai elemen anak yang merepresentasikan setiap buku yang tersimpan di dalam rak. Setiap buku memiliki informasi seperti judul, penulis, genre, jumlah halaman, dan progres membaca.
-
-Struktur Multi Linked List memungkinkan pengelolaan hubungan antara rak dan buku secara lebih terorganisasi.
+Struktur ini memungkinkan satu rak menampung banyak ebook serta memudahkan pengelolaan dan pemindahan data antar-rak.
 
 ## Reading Recap
 
-Fitur utama yang menjadi pembeda aplikasi ini adalah Reading Recap, yaitu rangkuman perjalanan membaca pengguna yang disajikan dalam bentuk statistik.
-
-Beberapa informasi yang dapat ditampilkan meliputi:
+Reading Recap menjadi salah satu fitur utama aplikasi yang memberikan gambaran mengenai koleksi dan kebiasaan membaca pengguna melalui statistik seluruh rak, seperti:
 
 - Total halaman yang telah dibaca.
-- Total buku yang telah diselesaikan.
-- Genre yang paling sering dibaca (Top Genre).
-- Buku dengan progres membaca tertinggi.
-- Statistik perkembangan membaca.
-- Rekap aktivitas membaca dalam periode tertentu.
-
-Melalui fitur ini, pengguna dapat melihat perjalanan membaca mereka dengan cara yang lebih menarik dan interaktif.
+- Jumlah ebook yang diselesaikan.
+- Genre terfavorit dan penulis terbanyak.
+- Ebook dengan rating tertinggi.
+- Rak dengan progres membaca paling aktif.
 
 ## Project Goals
 
-- Mengimplementasikan konsep Multi Linked List dalam studi kasus pengelolaan koleksi buku digital.
-- Mempermudah pengguna dalam mengorganisasi dan mengelola koleksi buku.
-- Membantu pengguna memantau progres dan kebiasaan membaca.
-- Menghadirkan pengalaman membaca yang lebih menarik melalui visualisasi statistik dan Reading Recap.
+- Menerapkan konsep Multi Linked List dalam pengelolaan koleksi ebook.
+- Mempermudah pengguna mengorganisasi dan memantau progres membaca.
+- Meningkatkan motivasi membaca melalui Reading Recap, Reading Challenge, dan rekomendasi bacaan.
 
 ---
 

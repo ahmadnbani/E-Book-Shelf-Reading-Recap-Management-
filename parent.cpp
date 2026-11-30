@@ -105,7 +105,7 @@ void deleteParent (listRak &L, adrRak &p, string idRak) {
         cout << "Rak tidak kosong! Hapus ebook terlebih dahulu." << endl;
         return;
     }
-    if (p == L.first) {
+    if (p == L.first) { // Delete first parent
         L.first = p->next;
         p->next = nullptr;
         if (L.first != nullptr) {
@@ -113,7 +113,7 @@ void deleteParent (listRak &L, adrRak &p, string idRak) {
         } else {
             L.last = nullptr;
         }
-    } else if (p == L.last) {
+    } else if (p == L.last) { // Delete last parent
         L.last = p->prev;
         p->prev = nullptr;
         if (L.last != nullptr) {
@@ -121,7 +121,7 @@ void deleteParent (listRak &L, adrRak &p, string idRak) {
         } else {
             L.first = nullptr;
         }
-    } else {
+    } else { // Delete middle parent
         p->prev->next = p->next;
         p->next->prev = p->prev;
         p->next = nullptr;
@@ -180,4 +180,20 @@ void printParent (listRak L) {
     cout << " Rekap: " << totalRak << " rak | " << totalEbook << " ebook | "
          << rakKosong << " kosong" << endl;
     cout << garisTebal << endl;
+}
+void updateParent (listRak &L, string idRak) {
+    adrRak p = findParentById(L, idRak);
+    if (p == nullptr) {
+        cout << "ID tidak ditemukan! Silahkan input ulang" << endl;
+        return;
+    }
+    cout << "Masukkan nama rak baru: ";
+    cin >> p->info.namaRak;
+    cout << "Masukkan kapasitas rak baru: ";
+    cin >> p->info.kapasitas;
+    cout << "Masukkan jumlah ebook baru: ";
+    cin >> p->info.jumlahEbook;
+    cout << "Masukkan deskripsi rak baru: ";
+    cin >> p->info.deskripsi;
+    cout << "Rak berhasil diperbarui." << endl;
 }
