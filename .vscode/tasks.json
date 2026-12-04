@@ -10,6 +10,7 @@
                 "${workspaceFolder}/main.cpp",
                 "${workspaceFolder}/parent.cpp",
                 "${workspaceFolder}/child.cpp",
+                "${workspaceFolder}/fitur.cpp",
                 "-o",
                 "${workspaceFolder}/program.exe"
             ],

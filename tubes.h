@@ -3,8 +3,27 @@
 #include <iostream>
 using namespace std;
 
+const int NMAX = 100;
 typedef struct elmRak *adrRak;
 typedef struct elmEbook *adrEbook;
+typedef struct dataStatistik statistik;
+struct recapPenulis {
+    string namaPenulis;
+    int jumlahEbook;
+};
+struct recapGenre {
+    string namaGenre;
+    int jumlahEbook;
+};
+struct dataStatistik {
+    int totalEbook;
+    int totalEbookSelesai;
+    int totalHalaman;
+    int totalGenre;
+    int totalPenulis;
+    recapPenulis dataPenulis[NMAX];
+    recapGenre dataGenre[NMAX];
+};
 struct dataEbook {
     string idEbook;
     string judul;
@@ -53,7 +72,8 @@ void printParent (listRak L);
 void updateParent (listRak &L, string idRak);
 
 bool isEmptyEbook (adrRak p);
-adrEbook createChild (string judul, string penulis, string genre, string deskripsi, int totalHal, int HalTerbaca, float rating);
+bool capacityValidation (adrRak p);
+adrEbook createChild (listRak L, string judul, string penulis, string genre, string deskripsi, int totalHal, int HalTerbaca, float rating);
 string generateIdEbook (string awalan, int &nomorEbook);
 adrEbook findChildById (adrRak p, string idEbook);
 string getStatus (int HalTerbaca, int totalHal);
@@ -62,6 +82,11 @@ void deleteChildOption (adrRak p, adrEbook &c, int pilihan);
 void deleteAllChild (adrRak p);
 void printAllChild (adrRak p);
 void searchEbook (listRak L, int pilihan);
+void updateChild (listRak L, adrRak p, string idEbook);
+void moveChild (listRak &L, string idEbook, string idRakTujuan, string idRakAsal);
 
+bool isDuplicateEbook (listRak L, string judul, string penulis);
+void insertDataGenreEbook (statistik &stat, string genre);
+void insertDataPenulisEbook (statistik &stat, string penulis);
 
 #endif // TUBES_H_INCLUDED

@@ -11,11 +11,12 @@ void createListRak (listRak &L) {
 bool isEmptyRak (listRak L) {
     return (L.first == nullptr);
 }
-adrRak createListRak (string namaRak, string deskripsi, int kapasitas) {
+adrRak createParent (string namaRak, string deskripsi, int kapasitas) {
     adrRak p = new elmRak;
     p->info.idRak = generateIdRak("RAK", nomorRak);
     p->info.namaRak = namaRak;
     p->info.deskripsi = deskripsi;
+    p->info.jumlahEbook = 0;
     p->info.kapasitas = kapasitas;
 
     p->next = nullptr;
@@ -33,7 +34,7 @@ string generateIdRak (string code, int &nomorRak) {
 }
 adrRak findParentById (listRak L, string idRak) {
     adrRak p = L.first;
-    while (!isEmptyRak(L)) {
+    while (p != nullptr) {
         if (p->info.idRak == idRak) {
             return p;
         }
