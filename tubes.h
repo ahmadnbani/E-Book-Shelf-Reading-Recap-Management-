@@ -4,6 +4,8 @@
 using namespace std;
 
 const int NMAX = 100;
+const int NMAX_BADGE = 6;
+extern statistik dataStat;
 typedef struct elmRak *adrRak;
 typedef struct elmEbook *adrEbook;
 typedef struct dataStatistik statistik;
@@ -14,6 +16,15 @@ struct recapPenulis {
 struct recapGenre {
     string namaGenre;
     int jumlahEbook;
+};
+struct readingChallange {
+    int targetBuku = 0;
+    int totalHari = 0;
+};
+struct Badge {
+    string namaBadge;
+    string misiBadge;
+    bool unlocked;
 };
 struct dataStatistik {
     int totalEbook;
@@ -77,16 +88,23 @@ adrEbook createChild (listRak L, string judul, string penulis, string genre, str
 string generateIdEbook (string awalan, int &nomorEbook);
 adrEbook findChildById (adrRak p, string idEbook);
 string getStatus (int HalTerbaca, int totalHal);
-void insertChild (adrRak p, adrEbook c, int pilihan);
+void insertChild (adrRak p, adrEbook c, int pilihan, bool updateStatistik = true);
 void deleteChildOption (adrRak p, adrEbook &c, int pilihan);
 void deleteAllChild (adrRak p);
 void printAllChild (adrRak p);
 void searchEbook (listRak L, int pilihan);
+void syncProgressEbook (adrEbook c, int halLama, string statusLama);
 void updateChild (listRak L, adrRak p, string idEbook);
 void moveChild (listRak &L, string idEbook, string idRakTujuan, string idRakAsal);
 
 bool isDuplicateEbook (listRak L, string judul, string penulis);
 void insertDataGenreEbook (statistik &stat, string genre);
 void insertDataPenulisEbook (statistik &stat, string penulis);
+void deleteDataGenreEbook (statistik &stat, string genre);
+void deleteDataPenulisEbook (statistik &stat, string penulis);
+void setReadingChallenge (readingChallange &rc);
+void readingChallangeDashboard (listRak L, readingChallange &rc);
+void initBadge (Badge badge[NMAX_BADGE]);
+
 
 #endif // TUBES_H_INCLUDED
