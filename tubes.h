@@ -20,6 +20,7 @@ struct recapGenre {
 struct readingChallange {
     int targetBuku = 0;
     int totalHari = 0;
+    bool status = false;
 };
 struct Badge {
     string namaBadge;
@@ -27,6 +28,7 @@ struct Badge {
     bool unlocked;
 };
 struct dataStatistik {
+    int totalRak;
     int totalEbook;
     int totalEbookSelesai;
     int totalHalaman;

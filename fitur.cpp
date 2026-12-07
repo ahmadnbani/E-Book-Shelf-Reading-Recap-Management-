@@ -184,11 +184,12 @@ void readingChallangeDashboard (listRak L, readingChallange &rc) {
         float paceButuh = (float)sisaHari / sisaBuku;
         cout << "Kecepatan dibutuhkan : " << paceButuh << " hari/buku" << endl;
     }
-
+    
     // Status target & selisih buku (toleransi +-0.5 buku)
     cout << "Status Target    : ";
     if (bukuSelesai >= rc.targetBuku) {
         cout << "Target Tercapai!" << endl;
+        rc.status = true;
     } else {
         float targetSeharusnya = rc.targetBuku * ((float)hariBerjalan / rc.totalHari);
         float selisih = bukuSelesai - targetSeharusnya;
@@ -220,3 +221,56 @@ void initBadge (Badge badge[NMAX_BADGE]) {
     badge[4] = {"Shelf Architect", "Fill a shelf to 80% capacity", false};
     badge[5] = {"Challenge Conqueror", "Complete a Reading Challenge", false};
 }
+void checkBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange rc) {
+    // Badge 1: Shelf Adventurer
+    if (!badge[0].unlocked && dataStat.totalRak >= 3) {
+        badge[0].unlocked = true;
+    }
+    // Badge 2: The Book Hoarder
+    if (!badge[1].unlocked && dataStat.totalEbook >= 15) {
+        badge[1].unlocked = true;
+    }
+    // Badge 3: Genre Wanderer
+    if (!badge[2].unlocked && dataStat.totalGenre >= 5) {
+        badge[2].unlocked = true;
+    }
+    // Badge 4: The Grand Finisher
+    if (!badge[3].unlocked && dataStat.totalEbookSelesai >= 10) {
+        badge[3].unlocked = true;
+    }
+    // Badge 5: Shelf Architect
+    adrRak p = L.first;
+    while (p != nullptr) {
+        float fillPercentage = (float)p->info.jumlahEbook / p->info.kapasitas * 100.0f;
+        if (!badge[4].unlocked && fillPercentage >= 80.0f) {
+            badge[4].unlocked = true;
+            break;
+        }
+        p = p->next;
+    }
+    // Badge 6: Challenge Conqueror
+    if (!badge[5].unlocked && rc.status) {
+        badge[5].unlocked = true;
+    }
+}
+void printBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange rc) {
+    checkBadge(L, badge, rc);
+    cout << "\n======================================" << endl;
+    cout << "             BADGE COLLECTION         " << endl;
+    cout << "======================================" << endl;
+    for (int i = 0; i < NMAX_BADGE; i++) {
+        if (badge[i].unlocked == true) {
+            cout << "[UNLOCKED] " << badge[i].namaBadge << endl;
+            cout << "           Misi: " << badge[i].misiBadge << endl;
+        }
+    }
+
+    for (int i = 0; i < NMAX_BADGE; i++) {
+        if (badge[i].unlocked == false) {
+            cout << "[LOCKED]   " << badge[i].namaBadge << endl;
+            cout << "           Misi: " << badge[i].misiBadge << endl;
+        }
+    }
+
+    cout << "\n========================================" << endl;
+} 

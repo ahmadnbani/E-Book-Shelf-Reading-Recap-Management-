@@ -46,7 +46,7 @@ void insertParent (listRak &L, adrRak p, int pilihan) {
     switch (pilihan) {
     case 1:
         insertFirst(L, p);
-        return;
+        break;
     case 2: {
         string idPrev;
         cout << "Masukkan ID Rak sebelumnya: ";
@@ -57,15 +57,16 @@ void insertParent (listRak &L, adrRak p, int pilihan) {
             return;
         }
         insertAfter(L, prec, p);
-        return;
+        break;
     }
     case 3:
         insertLast(L, p);
-        return;
+        break;
     default:
         cout << "Pilihan tidak valid!" << endl;
         return;
     }
+    dataStat.totalRak++;
 }
 void insertFirst (listRak &L, adrRak p) {
     if (isEmptyRak(L)) {
@@ -128,6 +129,7 @@ void deleteParent (listRak &L, adrRak &p, string idRak) {
         p->next = nullptr;
         p->prev = nullptr;
     }
+    dataStat.totalRak--;
 }
 void printBarisKartu (string isi) {
     if (isi.length() > 34) {
