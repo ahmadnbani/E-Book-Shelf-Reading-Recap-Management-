@@ -107,6 +107,8 @@ void deleteDataPenulisEbook (statistik &stat, string penulis);
 void setReadingChallenge (readingChallange &rc);
 void readingChallangeDashboard (listRak L, readingChallange &rc);
 void initBadge (Badge badge[NMAX_BADGE]);
-
+void checkBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange rc);
+void printBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange);
+void readingRecomendation (listRak &L);
 
 #endif // TUBES_H_INCLUDED

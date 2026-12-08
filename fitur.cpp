@@ -274,3 +274,134 @@ void printBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange rc) {
 
     cout << "\n========================================" << endl;
 } 
+void readingRecomendation (listRak &L) {
+    dataEbook daftar[8] = {
+        {"", "The Fault in Our Stars", "John Green", "Romance",
+         "Kisah dua remaja yang saling jatuh cinta di tengah perjuangan menghadapi penyakit.",
+         313, 0, 4.8f, "Belum dibaca"},
+
+        {"", "Pride and Prejudice", "Jane Austen", "Romance",
+         "Kisah cinta yang dipenuhi kesalahpahaman, perbedaan status sosial, dan prasangka.",
+         432, 0, 4.7f, "Belum dibaca"},
+
+        {"", "Thinking, Fast and Slow", "Daniel Kahneman", "Psychology",
+         "Membahas bagaimana manusia berpikir, mengambil keputusan, dan menghadapi bias kognitif.",
+         499, 0, 4.6f, "Belum dibaca"},
+
+        {"", "Influence: The Psychology of Persuasion", "Robert B. Cialdini", "Psychology",
+         "Menjelaskan prinsip psikologi yang memengaruhi seseorang dalam mengambil keputusan.",
+         336, 0, 4.7f, "Belum dibaca"},
+
+        {"", "The Silent Patient", "Alex Michaelides", "Mystery",
+         "Kisah seorang pelukis yang berhenti berbicara setelah diduga membunuh suaminya.",
+         336, 0, 4.5f, "Belum dibaca"},
+
+        {"", "And Then There Were None", "Agatha Christie", "Mystery",
+         "Sepuluh orang diundang ke pulau terpencil dan mulai mengalami kejadian misterius.",
+         272, 0, 4.8f, "Belum dibaca"},
+
+        {"", "Clean Code", "Robert C. Martin", "Technology",
+         "Membahas prinsip penulisan kode yang bersih, terstruktur, dan mudah dipelihara.",
+         464, 0, 4.7f, "Belum dibaca"},
+
+        {"", "Code: The Hidden Language of Computer Hardware and Software", "Charles Petzold", "Technology",
+         "Menjelaskan bagaimana komputer bekerja, mulai dari konsep sederhana hingga sistem digital.",
+         400, 0, 4.8f, "Belum dibaca"}
+    };
+
+    int pilihan = -1;
+    string genrePilihan;
+
+    while (pilihan != 0) {
+        cout << "\n========================================" << endl;
+        cout << "         READING RECOMMENDATION" << endl;
+        cout << "========================================" << endl;
+        cout << "Choose Your Favorite Genre:" << endl;
+        cout << "1. Romance" << endl;
+        cout << "2. Psychology" << endl;
+        cout << "3. Mystery" << endl;
+        cout << "4. Technology" << endl;
+        cout << "0. Back" << endl;
+
+        cout << "\nChoose Genre: ";
+        cin >> pilihan;
+
+        if (pilihan == 0) {
+            break;
+        }
+
+        switch (pilihan) {
+            case 1: genrePilihan = "Romance"; break;
+            case 2: genrePilihan = "Psychology"; break;
+            case 3: genrePilihan = "Mystery"; break;
+            case 4: genrePilihan = "Technology"; break;
+            default:
+                cout << "\nPilihan tidak valid!" << endl;
+                continue;
+        }
+
+        cout << "\n========================================" << endl;
+        cout << "          RECOMMENDED EBOOKS" << endl;
+        cout << "========================================" << endl;
+        cout << "Genre: " << genrePilihan << endl;
+
+        int idxBuku[8];
+        int jumlahTampil = 0;
+
+        for (int i = 0; i < 8; i++) {
+            if (daftar[i].genre == genrePilihan) {
+                idxBuku[jumlahTampil] = i;
+                jumlahTampil++;
+
+                cout << "\n" << jumlahTampil << ". " << daftar[i].judul << endl;
+                cout << "   Author      : " << daftar[i].penulis << endl;
+                cout << "   Pages       : " << daftar[i].totalHal << " hal" << endl;
+                cout << "   Rating      : " << daftar[i].rating << endl;
+                cout << "   Description : " << daftar[i].deskripsi << endl;
+            }
+        }
+        cout << "\n========================================" << endl;
+
+        int pilihBuku;
+        cout << "Tambahkan buku ke rak? (1-" << jumlahTampil << ", atau 0 untuk kembali): ";
+        cin >> pilihBuku;
+
+        if (pilihBuku == 0) {
+            continue;
+        } else if (pilihBuku < 1 || pilihBuku > jumlahTampil) {
+            cout << "Pilihan buku tidak valid!" << endl;
+            continue;
+        }
+
+        if (isEmptyRak(L)) {
+            cout << "Belum ada rak! Silakan buat rak terlebih dahulu." << endl;
+            continue;
+        }
+
+        printParent(L);
+        string idRak;
+        cout << "Masukkan ID Rak tujuan: ";
+        cin >> idRak;
+
+        adrRak rakTujuan = findParentById(L, idRak);
+        if (rakTujuan == nullptr) {
+            cout << "ID Rak tidak ditemukan!" << endl;
+            continue;
+        }
+        if (!capacityValidation(rakTujuan)) {
+            cout << "Kapasitas rak penuh!" << endl;
+            continue;
+        }
+
+        dataEbook terpilih = daftar[idxBuku[pilihBuku - 1]];
+        adrEbook c = createChild(L, terpilih.judul, terpilih.penulis, terpilih.genre,
+                                 terpilih.deskripsi, terpilih.totalHal,
+                                 terpilih.HalTerbaca, terpilih.rating);
+
+        if (c != nullptr) {
+            insertChild(rakTujuan, c, 3);
+            cout << "Ebook \"" << terpilih.judul << "\" berhasil ditambahkan ke rak "
+                 << rakTujuan->info.namaRak << "!" << endl;
+        }
+    }
+}
