@@ -87,7 +87,7 @@ void deleteDataPenulisEbook (statistik &stat, string penulis) {
         }
     }
 }
-void setReadingChallenge (readingChallange &rc) {
+void setReadingChallenge (readingChallenge &rc) {
     cout << "Masukkan target jumlah ebook : ";
     cin >> rc.targetBuku;
     while (rc.targetBuku <= 0) {
@@ -104,7 +104,7 @@ void setReadingChallenge (readingChallange &rc) {
 
     cout << "Target Reading Challenge berhasil disimpan!" << endl;
 }
-void readingChallangeDashboard (listRak L, readingChallange &rc) {
+void readingChallengeDashboard (listRak L, readingChallenge &rc) {
     if (rc.targetBuku == 0 || rc.totalHari == 0) {
         cout << "Reading Challenge belum diatur. Silakan atur target terlebih dahulu." << endl;
         setReadingChallenge(rc);
@@ -164,9 +164,9 @@ void readingChallangeDashboard (listRak L, readingChallange &rc) {
     cout << "\n======================================" << endl;
     cout << "      READING CHALLENGE DASHBOARD     " << endl;
     cout << "======================================" << endl;
-    cout << "Target           : " << rc.targetBuku << " ebook dalam " << rc.totalHari << " hari" << endl;
-    cout << "Hari berjalan    : Hari ke-" << hariBerjalan << " (sisa " << sisaHari << " hari)" << endl;
-    cout << "Progres          : " << bukuSelesai << "/" << rc.targetBuku
+    cout << "Target               : " << rc.targetBuku << " ebook dalam " << rc.totalHari << " hari" << endl;
+    cout << "Hari berjalan        : Hari ke-" << hariBerjalan << " (sisa " << sisaHari << " hari)" << endl;
+    cout << "Progres              : " << bukuSelesai << "/" << rc.targetBuku
          << " buku (" << persentase << "%)" << endl;
 
     if (bukuSelesai > 0) {
@@ -186,7 +186,7 @@ void readingChallangeDashboard (listRak L, readingChallange &rc) {
     }
     
     // Status target & selisih buku (toleransi +-0.5 buku)
-    cout << "Status Target    : ";
+    cout << "Status Target        : ";
     if (bukuSelesai >= rc.targetBuku) {
         cout << "Target Tercapai!" << endl;
         rc.status = true;
@@ -205,11 +205,11 @@ void readingChallangeDashboard (listRak L, readingChallange &rc) {
 
     cout << "--------------------------------------" << endl;
     if (quickWin != nullptr) {
-        cout << "Saran Quick Win  : " << quickWin->info.judul
+        cout << "Saran Quick Win      : " << quickWin->info.judul
              << " (Rak: " << rakQuickWin->info.namaRak
              << ", sisa " << minSisaHal << " hal)" << endl;
     } else {
-        cout << "Saran Quick Win  : Semua ebook sudah selesai dibaca!" << endl;
+        cout << "Saran Quick Win      : Semua ebook sudah selesai dibaca!" << endl;
     }
     cout << "======================================" << endl;
 }
@@ -221,7 +221,7 @@ void initBadge (Badge badge[NMAX_BADGE]) {
     badge[4] = {"Shelf Architect", "Fill a shelf to 80% capacity", false};
     badge[5] = {"Challenge Conqueror", "Complete a Reading Challenge", false};
 }
-void checkBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange rc) {
+void checkBadge (listRak L, Badge badge[NMAX_BADGE], readingChallenge rc) {
     // Badge 1: Shelf Adventurer
     if (!badge[0].unlocked && dataStat.totalRak >= 3) {
         badge[0].unlocked = true;
@@ -253,11 +253,11 @@ void checkBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange rc) {
         badge[5].unlocked = true;
     }
 }
-void printBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange rc) {
+void printBadge (listRak L, Badge badge[NMAX_BADGE], readingChallenge rc) {
     checkBadge(L, badge, rc);
-    cout << "\n======================================" << endl;
+    cout << "\n========================================" << endl;
     cout << "             BADGE COLLECTION         " << endl;
-    cout << "======================================" << endl;
+    cout << "========================================" << endl;
     for (int i = 0; i < NMAX_BADGE; i++) {
         if (badge[i].unlocked == true) {
             cout << "[UNLOCKED] " << badge[i].namaBadge << endl;
@@ -274,7 +274,7 @@ void printBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange rc) {
 
     cout << "\n========================================" << endl;
 } 
-void readingRecomendation (listRak &L) {
+void readingRecommendation (listRak &L) {
     dataEbook daftar[8] = {
         {"", "The Fault in Our Stars", "John Green", "Romance",
          "Kisah dua remaja yang saling jatuh cinta di tengah perjuangan menghadapi penyakit.",
@@ -402,6 +402,82 @@ void readingRecomendation (listRak &L) {
             insertChild(rakTujuan, c, 3);
             cout << "Ebook \"" << terpilih.judul << "\" berhasil ditambahkan ke rak "
                  << rakTujuan->info.namaRak << "!" << endl;
+        }
+    }
+}
+void showReadingRecap () {
+    cout << "========================================" << endl;
+    cout << "          READING RECAP" << endl;
+    cout << "========================================" << endl;
+    cout << endl;
+    cout << "                 COLLECTION OVERVIEW" << endl;
+    cout << endl;
+    cout << "Total Shelves      : " << dataStat.totalRak << endl;
+    cout << "Total Ebooks       : " << dataStat.totalEbook << endl;
+    cout << "Total Ebooks Read  : " << dataStat.totalEbookSelesai << endl;
+    cout << "Total Pages Read   : " << dataStat.totalHalaman << endl;
+    cout << "Total Genres       : " << dataStat.totalGenre << endl;
+    cout << "Total Authors      : " << dataStat.totalPenulis << endl;
+    cout << endl;
+    cout << "------------------------------------------------" << endl;
+    cout << endl;
+    cout << "             MOST COLLECTED GENRES" << endl;
+    cout << endl;
+    if (dataStat.totalGenre == 0) {
+        cout << "No genres collected yet." << endl;
+    } else {
+        for (int i = 0; i < dataStat.totalGenre; i++) {
+            cout << i + 1 << ". " << dataStat.dataGenre[i].namaGenre
+                 << "      : " << dataStat.dataGenre[i].jumlahEbook << " ebooks" << endl;
+        }
+    }
+    cout << endl;
+    cout << "------------------------------------------------" << endl;
+    cout << endl;
+    cout << "             MOST COLLECTED AUTHORS" << endl;
+    cout << endl;
+    if (dataStat.totalPenulis == 0) {
+        cout << "No authors collected yet." << endl;
+    } else {
+        for (int i = 0; i < dataStat.totalPenulis; i++) {
+            cout << i + 1 << ". "
+            << left << setw(20) << dataStat.dataPenulis[i].namaPenulis
+            << " : " << dataStat.dataPenulis[i].jumlahEbook << " ebooks" << endl;
+        }
+    }
+    cout << endl;
+    cout << "------------------------------------------------" << endl;
+}
+void menuReadingFeatures (listRak &L, readingChallenge &rc, Badge badge[NMAX_BADGE]) {
+    int pilihan = -1;
+    while (pilihan != 0) {
+        cout << "\n========================================" << endl;
+        cout << "         READING FEATURES MENU" << endl;
+        cout << "========================================" << endl;
+        cout << "1. Reading Challenge Dashboard" << endl;
+        cout << "2. Reading Recap" << endl;
+        cout << "3. Badge Collection" << endl;
+        cout << "0. Back to Main Menu" << endl;
+        cout << "========================================" << endl;
+        cout << "Pilihan: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1:
+                readingChallengeDashboard(L, rc);
+                break;
+            case 2:
+                showReadingRecap();
+                break;
+            case 3:
+                printBadge(L, badge, rc);
+                break;
+            case 0:
+                cout << "Kembali ke menu utama..." << endl;
+                break;
+            default:
+                cout << "\nPilihan tidak valid!" << endl;
+                break;
         }
     }
 }

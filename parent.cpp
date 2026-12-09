@@ -52,9 +52,11 @@ void insertParent (listRak &L, adrRak p, int pilihan) {
         cout << "Masukkan ID Rak sebelumnya: ";
         cin >> idPrev;
         adrRak prec = findParentById(L, idPrev);
-        if (prec == nullptr){
+        while (prec == nullptr){
             cout << "ID tidak ditemukan! Silahkan input ulang" << endl;
-            return;
+            cout << "Masukkan ID Rak sebelumnya: ";
+            cin >> idPrev;
+            prec = findParentById(L, idPrev);
         }
         insertAfter(L, prec, p);
         break;
@@ -66,6 +68,7 @@ void insertParent (listRak &L, adrRak p, int pilihan) {
         cout << "Pilihan tidak valid!" << endl;
         return;
     }
+    cout << "Rak berhasil ditambahkan!" << endl;
     dataStat.totalRak++;
 }
 void insertFirst (listRak &L, adrRak p) {
@@ -100,13 +103,20 @@ void insertAfter (listRak &L, adrRak prec, adrRak p) {
 }
 void deleteParent (listRak &L, adrRak &p, string idRak) {
     p = findParentById(L, idRak);
-    if (p == nullptr) {
-        cout << "ID tidak ditemukan! Silahkan input ulang" << endl;
-        return;
-    } else if (p->firstEbook != nullptr) {
+    while (p == nullptr) {
+        cout << "ID tidak ditemukan! Silahkan input ulang (ketik '-1' jika ingin kembali ke menu utama)" << endl;
+        cout << "Masukkan ID Rak: ";
+        cin >> idRak;
+        if (idRak == "-1") {
+            return;
+        }
+        p = findParentById(L, idRak);
+    }
+    if (p->firstEbook != nullptr) {
         cout << "Rak tidak kosong! Hapus ebook terlebih dahulu." << endl;
         return;
     }
+
     if (p == L.first) { // Delete first parent
         L.first = p->next;
         p->next = nullptr;
@@ -130,21 +140,22 @@ void deleteParent (listRak &L, adrRak &p, string idRak) {
         p->prev = nullptr;
     }
     dataStat.totalRak--;
+    cout << "Rak berhasil dihapus!" << endl;
 }
 void printBarisKartu (string isi) {
-    if (isi.length() > 34) {
-        isi = isi.substr(0, 31) + "...";
+    if (isi.length() > 37) {
+        isi = isi.substr(0, 34) + "...";
     }
-    cout << "| " << left << setw(34) << isi << " |" << endl;
+    cout << "| " << left << setw(37) << isi << " |" << endl;
     cout << right;
 }
 void printParent (listRak L) {
-    string garisTebal = string(38, '=');
-    string garisTipis = string(38, '-');
-    string garisKartu = "+" + string(36, '-') + "+";
+    string garisTebal = string(41, '=');
+    string garisTipis = string(41, '-');
+    string garisKartu = "+" + string(39, '-') + "+";
 
     cout << garisTebal << endl;
-    cout << "       E-BOOK SHELF MANAGEMENT" << endl;
+    cout << "         E-BOOK SHELF MANAGEMENT" << endl;
     cout << garisTebal << endl;
 
     if (L.first == NULL) {
@@ -186,17 +197,93 @@ void printParent (listRak L) {
 }
 void updateParent (listRak &L, string idRak) {
     adrRak p = findParentById(L, idRak);
-    if (p == nullptr) {
-        cout << "ID tidak ditemukan! Silahkan input ulang" << endl;
-        return;
+    while (p == nullptr) {
+        cout << "ID tidak ditemukan! Silahkan input ulang (ketik '-1' jika ingin kembali ke menu utama)" << endl;
+        cout << "Masukkan ID Rak: ";
+        cin >> idRak;
+        if (idRak == "-1") {
+            return;
+        }
+        p = findParentById(L, idRak);
     }
+    string namaBaru;
+    int kapasitasBaru;
+    cin.ignore(); // Clear the input buffer before using getline
     cout << "Masukkan nama rak baru: ";
-    cin >> p->info.namaRak;
+    getline(cin, namaBaru);
     cout << "Masukkan kapasitas rak baru: ";
-    cin >> p->info.kapasitas;
-    cout << "Masukkan jumlah ebook baru: ";
-    cin >> p->info.jumlahEbook;
+    cin >> kapasitasBaru;
+    while (kapasitasBaru < p->info.jumlahEbook) {
+        cout << "Kapasitas baru tidak boleh kurang dari jumlah ebook saat ini!" << endl;
+        cout << "Masukkan kapasitas rak baru: ";
+        cin >> kapasitasBaru;
+    }
+    p->info.kapasitas = kapasitasBaru;
+    cin.ignore(); // Clear the input buffer
     cout << "Masukkan deskripsi rak baru: ";
-    cin >> p->info.deskripsi;
+    getline(cin, p->info.deskripsi);
+    p->info.namaRak = namaBaru;
     cout << "Rak berhasil diperbarui." << endl;
+}
+void menuShelfManagement (listRak &L) {
+    int pilihan = -1;
+    while (pilihan != 0) {
+        cout << "\n=========================================" << endl;
+        cout << "          SHELF MANAGEMENT MENU" << endl;
+        cout << "=========================================" << endl;
+        cout << "1. Add Shelf" << endl;
+        cout << "2. View All Shelves" << endl;
+        cout << "3. Edit Shelf" << endl;
+        cout << "4. Delete Shelf" << endl;
+        cout << "0. Back to Main Menu" << endl;
+        cout << "=========================================" << endl;
+        cout << "Pilihan: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1: {
+                string namaRak, deskripsi;
+                int kapasitas, pilihanInsertRak;
+                cin.ignore(); // Clear the input buffer before using getline
+                cout << "Masukkan nama rak: ";
+                getline(cin, namaRak);
+                cout << "Masukkan deskripsi rak: ";
+                getline(cin, deskripsi);
+                cout << "Masukkan kapasitas rak: ";
+                cin >> kapasitas;
+                adrRak p = createParent(namaRak, deskripsi, kapasitas);
+                cout << "Pilih lokasi untuk menambahkan rak baru (1: Awal, 2: Tengah, 3: Akhir): ";
+                cin >> pilihanInsertRak;
+                while (pilihanInsertRak < 1 || pilihanInsertRak > 3) {
+                    cout << "Pilihan tidak valid! Silakan input kembali (1: Awal, 2: Tengah, 3: Akhir): ";
+                    cin >> pilihanInsertRak;
+                }
+                insertParent(L, p, pilihanInsertRak);
+                break;
+            }
+            case 2:
+                printParent(L);
+                break;
+            case 3: {
+                string idRak;
+                cout << "Masukkan ID Rak yang ingin diperbarui: ";
+                cin >> idRak;
+                updateParent(L, idRak);
+                break;
+            }
+            case 4: {
+                string idRak;
+                cout << "Masukkan ID Rak yang ingin dihapus: ";
+                cin >> idRak;
+                adrRak p = nullptr;
+                deleteParent(L, p, idRak);
+                break;
+            }
+            case 0:
+                break;
+            default:
+                cout << "\nPilihan tidak valid! silakan input kembali." << endl;
+                break;
+        }
+    }
 }

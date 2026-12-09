@@ -5,7 +5,6 @@ using namespace std;
 
 const int NMAX = 100;
 const int NMAX_BADGE = 6;
-extern statistik dataStat;
 typedef struct elmRak *adrRak;
 typedef struct elmEbook *adrEbook;
 typedef struct dataStatistik statistik;
@@ -17,7 +16,7 @@ struct recapGenre {
     string namaGenre;
     int jumlahEbook;
 };
-struct readingChallange {
+struct readingChallenge {
     int targetBuku = 0;
     int totalHari = 0;
     bool status = false;
@@ -37,6 +36,7 @@ struct dataStatistik {
     recapPenulis dataPenulis[NMAX];
     recapGenre dataGenre[NMAX];
 };
+extern statistik dataStat;
 struct dataEbook {
     string idEbook;
     string judul;
@@ -83,6 +83,7 @@ void deleteParent (listRak &L, adrRak &p, string idRak);
 void printBarisKartu (string isi);
 void printParent (listRak L);
 void updateParent (listRak &L, string idRak);
+void menuShelfManagement (listRak &L);
 
 bool isEmptyEbook (adrRak p);
 bool capacityValidation (adrRak p);
@@ -98,17 +99,19 @@ void searchEbook (listRak L, int pilihan);
 void syncProgressEbook (adrEbook c, int halLama, string statusLama);
 void updateChild (listRak L, adrRak p, string idEbook);
 void moveChild (listRak &L, string idEbook, string idRakTujuan, string idRakAsal);
+void menuEbookManagement (listRak &L);
 
 bool isDuplicateEbook (listRak L, string judul, string penulis);
 void insertDataGenreEbook (statistik &stat, string genre);
 void insertDataPenulisEbook (statistik &stat, string penulis);
 void deleteDataGenreEbook (statistik &stat, string genre);
 void deleteDataPenulisEbook (statistik &stat, string penulis);
-void setReadingChallenge (readingChallange &rc);
-void readingChallangeDashboard (listRak L, readingChallange &rc);
+void setReadingChallenge (readingChallenge &rc);
+void readingChallengeDashboard (listRak L, readingChallenge &rc);
 void initBadge (Badge badge[NMAX_BADGE]);
-void checkBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange rc);
-void printBadge (listRak L, Badge badge[NMAX_BADGE], readingChallange);
-void readingRecomendation (listRak &L);
+void checkBadge (listRak L, Badge badge[NMAX_BADGE], readingChallenge rc);
+void printBadge (listRak L, Badge badge[NMAX_BADGE], readingChallenge rc);
+void readingRecommendation (listRak &L);
+void menuReadingFeatures (listRak &L, readingChallenge &rc, Badge badge[NMAX_BADGE]);
 
 #endif // TUBES_H_INCLUDED

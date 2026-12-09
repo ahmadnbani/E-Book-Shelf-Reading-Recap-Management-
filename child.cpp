@@ -65,43 +65,45 @@ void insertChild (adrRak p, adrEbook c, int pilihan, bool updateStatistik) {
     }
     if (isEmptyEbook(p)) {
         p->firstEbook = c;
-        return;
-    }
-    switch (pilihan) {
-    case 1: // Insert first child
-        c->next = p->firstEbook;
-        p->firstEbook->prev = c;
-        p->firstEbook = c;
-        break;
-    case 2: { // Insert after specific child by ID
-        string idPrev;
-        cout << "Masukkan ID Ebook sebelumnya: ";
-        cin >> idPrev;
-        adrEbook prec = findChildById(p, idPrev);
-        if (prec == nullptr) {
-            cout << "ID tidak ditemukan! Silahkan input ulang" << endl;
+    } else {
+        switch (pilihan) {
+        case 1: // Insert first child
+            c->next = p->firstEbook;
+            p->firstEbook->prev = c;
+            p->firstEbook = c;
+            break;
+        case 2: { // Insert after specific child by ID
+            string idPrev;
+            cout << "Masukkan ID Ebook sebelumnya: ";
+            cin >> idPrev;
+            adrEbook prec = findChildById(p, idPrev);
+            while (prec == nullptr) {
+                cout << "ID tidak ditemukan! Silahkan input ulang" << endl;
+                cout << "Masukkan ID Ebook sebelumnya: ";
+                cin >> idPrev;
+                prec = findChildById(p, idPrev);
+            }
+            c->next = prec->next;
+            if (prec->next != nullptr) {
+                prec->next->prev = c;
+            }
+            prec->next = c;
+            c->prev = prec;
+            break;
+        }
+        case 3: { // Insert last child
+            adrEbook last = p->firstEbook;
+            while (last->next != nullptr) {
+                last = last->next;
+            }
+            last->next = c;
+            c->prev = last;
+            break;
+        }
+        default:
+            cout << "Pilihan tidak valid!" << endl;
             return;
         }
-        c->next = prec->next;
-        if (prec->next != nullptr) {
-            prec->next->prev = c;
-        }
-        prec->next = c;
-        c->prev = prec;
-        break;
-    }
-    case 3: { // Insert last child
-        adrEbook last = p->firstEbook;
-        while (last->next != nullptr) {
-            last = last->next;
-        }
-        last->next = c;
-        c->prev = last;
-        break;
-    }
-    default:
-        cout << "Pilihan tidak valid!" << endl;
-        return;
     }
     p->info.jumlahEbook++;
     if (updateStatistik) {
@@ -113,6 +115,7 @@ void insertChild (adrRak p, adrEbook c, int pilihan, bool updateStatistik) {
         insertDataGenreEbook(dataStat, c->info.genre);
         insertDataPenulisEbook(dataStat, c->info.penulis);
     }
+    cout << "Ebook berhasil ditambahkan!" << endl;
 }
 void deleteChildOption (adrRak p, adrEbook &c, int pilihan) {
     switch (pilihan) {
@@ -134,9 +137,11 @@ void deleteChildOption (adrRak p, adrEbook &c, int pilihan) {
         cout << "Masukkan ID Ebook yang ingin dihapus: ";
         cin >> idEbook;
         c = findChildById(p, idEbook);
-        if (c == nullptr) {
+        while (c == nullptr) {
             cout << "ID tidak ditemukan! Silahkan input ulang" << endl;
-            return;
+            cout << "Masukkan ID Ebook yang ingin dihapus: ";
+            cin >> idEbook;
+            c = findChildById(p, idEbook);
         }
         if (c->prev != nullptr) {
             c->prev->next = c->next;
@@ -181,6 +186,7 @@ void deleteChildOption (adrRak p, adrEbook &c, int pilihan) {
     dataStat.totalHalaman -= c->info.HalTerbaca;
     deleteDataGenreEbook(dataStat, c->info.genre);
     deleteDataPenulisEbook(dataStat, c->info.penulis);
+    cout << "Ebook berhasil dihapus!" << endl;
 }
 void deleteAllChild (adrRak p) {
     adrEbook c = p->firstEbook;
@@ -198,12 +204,13 @@ void deleteAllChild (adrRak p) {
         delete temp;
     }
     p->firstEbook = nullptr; 
-    p->info.jumlahEbook = 0;  
+    p->info.jumlahEbook = 0;
+    cout << "Semua ebook berhasil dihapus dari rak!" << endl;
 }
 void printAllChild (adrRak p) {
-    string garisTebal = string(38, '=');
-    string garisKartu = "+" + string(36, '-') + "+";
-    string garisTipis = string(38, '-');
+    string garisTebal = string(41, '=');
+    string garisKartu = "+" + string(39, '-') + "+";
+    string garisTipis = string(41, '-');
 
     if (p == nullptr) {                    // rak tidak ditemukan
         cout << "Rak tidak ditemukan." << endl;
@@ -227,8 +234,8 @@ void printAllChild (adrRak p) {
     string nama = p->info.namaRak;
 
     cout << garisTebal << endl;
-    cout << string((38 - (int)judul.length()) / 2, ' ') << judul << endl;   // sisa ruang dibagi dua = jarak dari kiri
-    cout << string((38 - (int)nama.length()) / 2, ' ') << nama << endl;
+    cout << string((41 - (int)judul.length()) / 2, ' ') << judul << endl;   // sisa ruang dibagi dua = jarak dari kiri
+    cout << string((41 - (int)nama.length()) / 2, ' ') << nama << endl;
     cout << garisTebal << endl;
 
     if (p->firstEbook == nullptr) {
@@ -248,7 +255,8 @@ void printAllChild (adrRak p) {
         printBarisKartu(c->info.idEbook + " - " + c->info.judul);
         printBarisKartu(c->info.penulis + " | " + c->info.genre);
         printBarisKartu("Progres: " + to_string(c->info.HalTerbaca) + "/" + to_string(c->info.totalHal));
-        printBarisKartu("Rating : " + to_string(c->info.rating) + " | " + c->info.status);
+        int rating = c->info.rating * 10;
+        printBarisKartu("Rating : " + to_string(rating / 10) + "." + to_string(rating % 10) + " | " + c->info.status);
         printBarisKartu(sinopsis);
         cout << garisKartu << endl;
 
@@ -282,8 +290,9 @@ void searchEbook (listRak L, int pilihan) {
     }
     case 2: { // Search by Title
         string judul;
+        cin.ignore(); // Clear the input buffer before using getline
         cout << "Masukkan Judul Ebook: ";
-        cin >> judul;
+        getline(cin, judul);
         adrRak p = L.first;
         bool found = false;
         while (p != nullptr) {
@@ -358,9 +367,11 @@ void syncProgressEbook (adrEbook c, int halLama, string statusLama) {
 }
 void updateChild (listRak L, adrRak p, string idEbook) {
     adrEbook c = findChildById(p, idEbook);
-    if (c == nullptr) {
+    while (c == nullptr) {
         cout << "ID tidak ditemukan! Silahkan input ulang" << endl;
-        return;
+        cout << "Masukkan ID Ebook yang ingin diperbarui: ";
+        cin >> idEbook;
+        c = findChildById(p, idEbook);
     }
 
     int pilihan;
@@ -384,10 +395,11 @@ void updateChild (listRak L, adrRak p, string idEbook) {
     }
     case 2: {
         string judulBaru, penulisBaru, genreBaru;
+        cin.ignore(); // Clear the input buffer before using getline
         cout << "Masukkan judul ebook baru: ";
-        cin >> judulBaru;
+        getline(cin, judulBaru);
         cout << "Masukkan penulis ebook baru: ";
-        cin >> penulisBaru;
+        getline(cin, penulisBaru);
         if ((judulBaru != c->info.judul || penulisBaru != c->info.penulis) && isDuplicateEbook(L, judulBaru, penulisBaru)) {
             cout << "Ebook dengan judul dan penulis yang sama sudah ada!" << endl;
             return;
@@ -407,8 +419,9 @@ void updateChild (listRak L, adrRak p, string idEbook) {
         }
         c->info.genre = genreBaru;
 
+        cin.ignore(); // Clear the input buffer
         cout << "Masukkan deskripsi ebook baru: ";
-        cin >> c->info.deskripsi;
+        getline(cin, c->info.deskripsi);
 
         int halLama = c->info.HalTerbaca;
         string statusLama = c->info.status;
@@ -425,27 +438,33 @@ void updateChild (listRak L, adrRak p, string idEbook) {
     }
     default:
         cout << "Pilihan tidak valid!" << endl;
-        break;
+        return;
     }
+    cout << "Data ebook berhasil diperbarui!" << endl;
 }
 void moveChild (listRak &L, string idEbook, string idRakTujuan, string idRakAsal) {
     adrRak rakAsal = findParentById(L, idRakAsal);
     adrRak rakTujuan = findParentById(L, idRakTujuan);
-    if (rakAsal == nullptr || rakTujuan == nullptr) {
+    while (rakAsal == nullptr || rakTujuan == nullptr) {
         cout << "ID Rak tidak ditemukan! Silahkan input ulang" << endl;
-        return;
-    } else if (!capacityValidation(rakTujuan)) {
+        cout << "Masukkan ID Rak asal: ";
+        cin >> idRakAsal;
+        rakAsal = findParentById(L, idRakAsal);
+        cout << "Masukkan ID Rak tujuan: ";
+        cin >> idRakTujuan;
+        rakTujuan = findParentById(L, idRakTujuan);
+    } 
+    if (!capacityValidation(rakTujuan)) {
         cout << "Kapasitas rak tujuan penuh!" << endl;
         return;
-    } else if (rakAsal == rakTujuan) {
-        cout << "Rak asal dan rak tujuan sama! Silahkan input ulang" << endl;
-        return;
-    }
+    } 
 
     adrEbook c = findChildById(rakAsal, idEbook);
-    if (c == nullptr) {
+    while (c == nullptr) {
         cout << "ID Ebook tidak ditemukan di rak asal! Silahkan input ulang" << endl;
-        return;
+        cout << "Masukkan ID Ebook yang ingin dipindahkan: ";
+        cin >> idEbook;
+        c = findChildById(rakAsal, idEbook);
     }
     if (c->prev != nullptr) {
         c->prev->next = c->next;
@@ -462,4 +481,170 @@ void moveChild (listRak &L, string idEbook, string idRakTujuan, string idRakAsal
     insertChild(rakTujuan, c, pilihan, false);
     rakAsal->info.jumlahEbook--;
     cout << "Ebook berhasil dipindahkan dari rak " << idRakAsal << " ke rak " << idRakTujuan << "." << endl;
+}
+void menuEbookManagement (listRak &L) {
+    int pilihan = -1;
+    while (pilihan != 0) {
+        cout << "\n=========================================" << endl;
+        cout << "          EBOOK MANAGEMENT MENU" << endl;
+        cout << "=========================================" << endl;
+        cout << "1. Add Ebook" << endl;
+        cout << "2. View All Ebooks" << endl;
+        cout << "3. Update Ebook" << endl;
+        cout << "4. Delete Ebook" << endl;
+        cout << "5. Move Ebook" << endl;
+        cout << "6. Search Ebook" << endl;
+        cout << "0. Back to Main Menu" << endl;
+        cout << "=========================================" << endl;
+        cout << "Pilihan: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1: {
+                string idRak;
+                cout << "Masukkan ID Rak tempat menambahkan ebook: ";
+                cin >> idRak;
+                adrRak p = findParentById(L, idRak);
+                while (p == nullptr) {
+                    cout << "ID Rak tidak ditemukan! Silahkan input ulang (ketik '-1' jika ingin kembali ke menu utama)" << endl;
+                    cout << "Masukkan ID Rak tempat menambahkan ebook: ";
+                    cin >> idRak;
+                    if (idRak == "-1") {
+                        return;
+                    }
+                    p = findParentById(L, idRak);
+                }
+
+                string judul, penulis, genre, deskripsi;
+                int totalHal, HalTerbaca, pilihanInsertEbook;
+                float rating;
+                cin.ignore(); // Clear the input buffer before using getline
+                cout << "Masukkan judul ebook: ";
+                getline(cin, judul);
+                cout << "Masukkan penulis ebook: ";
+                getline(cin, penulis);
+                cout << "Masukkan genre ebook: ";
+                cin >> genre;
+                cin.ignore(); // Clear the input buffer
+                cout << "Masukkan deskripsi ebook: ";
+                getline(cin, deskripsi);
+                cout << "Masukkan total halaman ebook: ";
+                cin >> totalHal;
+                cout << "Masukkan jumlah halaman yang telah dibaca: ";
+                cin >> HalTerbaca;
+                cout << "Masukkan rating ebook: ";
+                cin >> rating;
+                adrEbook c = createChild(L, judul, penulis, genre, deskripsi, totalHal, HalTerbaca, rating);
+                
+                cout << "Pilih lokasi untuk menambahkan ebook baru (1: Awal, 2: Tengah, 3: Akhir): ";
+                cin >> pilihanInsertEbook;
+                while (pilihanInsertEbook < 1 || pilihanInsertEbook > 3) {
+                    cout << "Pilihan tidak valid! Silakan input kembali (1: Awal, 2: Tengah, 3: Akhir): ";
+                    cin >> pilihanInsertEbook;
+                }
+                insertChild(p, c, pilihanInsertEbook, true);
+                break;
+            }
+            case 2: {
+                string idRak;
+                cout << "Masukkan ID Rak untuk melihat semua ebook: ";
+                cin >> idRak;
+                adrRak p = findParentById(L, idRak);
+                while (p == nullptr) {
+                    cout << "ID Rak tidak ditemukan! Silahkan input ulang (ketik '-1' jika ingin kembali ke menu utama)" << endl;
+                    cout << "Masukkan ID Rak untuk melihat semua ebook: ";
+                    cin >> idRak;
+                    if (idRak == "-1") {
+                        return;
+                    }
+                    p = findParentById(L, idRak);
+                }
+                printAllChild(p);
+                break;
+            }
+            case 3: {
+                string idRak, idEbook;
+                cout << "Masukkan ID Rak tempat ebook berada: ";
+                cin >> idRak;
+                adrRak p = findParentById(L, idRak);
+                while (p == nullptr) {
+                    cout << "ID Rak tidak ditemukan! Silahkan input ulang (ketik '-1' jika ingin kembali ke menu utama)" << endl;
+                    cout << "Masukkan ID Rak tempat ebook berada: ";
+                    cin >> idRak;
+                    if (idRak == "-1") {
+                        return;
+                    }
+                    p = findParentById(L, idRak);
+                }
+                cout << "Masukkan ID Ebook yang ingin diperbarui: ";
+                cin >> idEbook;
+                updateChild(L, p, idEbook);
+                break;
+            }
+            case 4: {
+                string idRak;
+                cout << "Masukkan ID Rak tempat ebook berada: ";
+                cin >> idRak;
+                adrRak p = findParentById(L, idRak);
+                while (p == nullptr) {
+                    cout << "ID Rak tidak ditemukan! Silahkan input ulang (ketik '-1' jika ingin kembali ke menu utama)" << endl;
+                    cout << "Masukkan ID Rak tempat ebook berada: ";
+                    cin >> idRak;
+                    if (idRak == "-1") {
+                        return;
+                    }
+                    p = findParentById(L, idRak);
+                }
+                int pilihanDelete;
+                cout << "Pilih metode penghapusan ebook (1: Hapus pertama, 2: Hapus berdasarkan ID, 3: Hapus terakhir, 4: Hapus semua): ";
+                cin >> pilihanDelete;
+                while (pilihanDelete < 1 || pilihanDelete > 4) {
+                    cout << "Pilihan tidak valid! Silakan input kembali (1: Hapus pertama, 2: Hapus berdasarkan ID, 3: Hapus terakhir, 4: Hapus semua): ";
+                    cin >> pilihanDelete;
+                }
+                adrEbook c = nullptr;
+                deleteChildOption(p, c, pilihanDelete);
+                break;
+            }
+            case 5: {
+                string idRakAsal, idRakTujuan, idEbook;
+                cout << "Masukkan ID Rak asal: ";
+                cin >> idRakAsal;
+                cout << "Masukkan ID Rak tujuan: ";
+                cin >> idRakTujuan;
+                while (idRakAsal == idRakTujuan) {
+                    cout << "Rak asal dan rak tujuan tidak boleh sama! Silahkan input ulang." << endl;
+                    cout << "Masukkan ID Rak asal: ";
+                    cin >> idRakAsal;
+                    cout << "Masukkan ID Rak tujuan: ";
+                    cin >> idRakTujuan;
+                }
+                cout << "Masukkan ID Ebook yang ingin dipindahkan: ";
+                cin >> idEbook;
+                moveChild(L, idEbook, idRakTujuan, idRakAsal);
+                break;
+            }
+            case 6: {
+                int pilihanSearch;
+                cout << "Pilih metode pencarian ebook" << endl;
+                cout << "1. Berdasarkan ID" << endl;
+                cout << "2. Berdasarkan Judul" << endl;
+                cout << "3. Berdasarkan Genre" << endl;
+                cout << "Pilihan: ";
+                cin >> pilihanSearch;
+                while (pilihanSearch < 1 || pilihanSearch > 3) {
+                    cout << "Pilihan tidak valid! Silakan input kembali ";
+                    cout << "Pilihan: ";
+                    cin >> pilihanSearch;
+                }
+                searchEbook(L, pilihanSearch);
+                break;
+            }
+            case 0:
+                return; // Back to main menu
+            default:
+                cout << "Pilihan tidak valid!" << endl;
+                break;
+        }
+    }
 }
