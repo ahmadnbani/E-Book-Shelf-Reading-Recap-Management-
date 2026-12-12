@@ -263,6 +263,36 @@ void printAllChild (adrRak p) {
         c = c->next; 
     }
 }
+void sortEbookByID (adrRak p) {
+    adrEbook c = p->firstEbook;
+    while (c != nullptr) {
+        adrEbook d = c->next;
+        while (d != nullptr) {
+            if (c->info.idEbook > d->info.idEbook) {
+                dataEbook temp = c->info;
+                c->info = d->info;
+                d->info = temp;
+            }
+            d = d->next;
+        }
+        c = c->next;
+    }
+}
+void sortEbookByTitle (adrRak p) {
+    adrEbook c = p->firstEbook;
+    while (c != nullptr) {
+        adrEbook d = c->next;
+        while (d != nullptr) {
+            if (c->info.judul > d->info.judul) {
+                dataEbook temp = c->info;
+                c->info = d->info;
+                d->info = temp;
+            }
+            d = d->next;
+        }
+        c = c->next;
+    }
+}
 void searchEbook (listRak L, int pilihan) {
     switch (pilihan) {
     case 1: { // Search by ID
@@ -489,7 +519,7 @@ void menuEbookManagement (listRak &L) {
         cout << "          EBOOK MANAGEMENT MENU" << endl;
         cout << "=========================================" << endl;
         cout << "1. Add Ebook" << endl;
-        cout << "2. View All Ebooks" << endl;
+        cout << "2. View Ebooks" << endl;
         cout << "3. Update Ebook" << endl;
         cout << "4. Delete Ebook" << endl;
         cout << "5. Move Ebook" << endl;
@@ -500,7 +530,7 @@ void menuEbookManagement (listRak &L) {
         cin >> pilihan;
 
         switch (pilihan) {
-            case 1: {
+            case 1: { // Add Ebook
                 string idRak;
                 cout << "Masukkan ID Rak tempat menambahkan ebook: ";
                 cin >> idRak;
@@ -545,7 +575,7 @@ void menuEbookManagement (listRak &L) {
                 insertChild(p, c, pilihanInsertEbook, true);
                 break;
             }
-            case 2: {
+            case 2: { // View Ebooks
                 string idRak;
                 cout << "Masukkan ID Rak untuk melihat semua ebook: ";
                 cin >> idRak;
@@ -559,10 +589,25 @@ void menuEbookManagement (listRak &L) {
                     }
                     p = findParentById(L, idRak);
                 }
+                int pilihanSort;
+                cout << "Pilih tampilan ebook: " << endl;
+                cout << "1. Urutkan berdasarkan ID" << endl;
+                cout << "2. Urutkan berdasarkan Judul" << endl;
+                cout << "Pilihan: ";
+                cin >> pilihanSort;
+                while (pilihanSort < 1 || pilihanSort > 2) {
+                    cout << "Pilihan tidak valid! Silakan input kembali (1: Urutkan berdasarkan ID, 2: Urutkan berdasarkan Judul): ";
+                    cin >> pilihanSort;
+                }
+                if (pilihanSort == 1) {
+                    sortEbookByID(p);
+                } else {
+                    sortEbookByTitle(p);
+                }
                 printAllChild(p);
                 break;
             }
-            case 3: {
+            case 3: { // Update Ebook
                 string idRak, idEbook;
                 cout << "Masukkan ID Rak tempat ebook berada: ";
                 cin >> idRak;
@@ -581,7 +626,7 @@ void menuEbookManagement (listRak &L) {
                 updateChild(L, p, idEbook);
                 break;
             }
-            case 4: {
+            case 4: { // Delete Ebook
                 string idRak;
                 cout << "Masukkan ID Rak tempat ebook berada: ";
                 cin >> idRak;
@@ -606,7 +651,7 @@ void menuEbookManagement (listRak &L) {
                 deleteChildOption(p, c, pilihanDelete);
                 break;
             }
-            case 5: {
+            case 5: { // Move Ebook
                 string idRakAsal, idRakTujuan, idEbook;
                 cout << "Masukkan ID Rak asal: ";
                 cin >> idRakAsal;
@@ -624,7 +669,7 @@ void menuEbookManagement (listRak &L) {
                 moveChild(L, idEbook, idRakTujuan, idRakAsal);
                 break;
             }
-            case 6: {
+            case 6: { // Search Ebook
                 int pilihanSearch;
                 cout << "Pilih metode pencarian ebook" << endl;
                 cout << "1. Berdasarkan ID" << endl;

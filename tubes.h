@@ -95,6 +95,8 @@ void insertChild (adrRak p, adrEbook c, int pilihan, bool updateStatistik = true
 void deleteChildOption (adrRak p, adrEbook &c, int pilihan);
 void deleteAllChild (adrRak p);
 void printAllChild (adrRak p);
+void sortEbookByID (adrRak p);
+void sortEbookByTitle (adrRak p);
 void searchEbook (listRak L, int pilihan);
 void syncProgressEbook (adrEbook c, int halLama, string statusLama);
 void updateChild (listRak L, adrRak p, string idEbook);

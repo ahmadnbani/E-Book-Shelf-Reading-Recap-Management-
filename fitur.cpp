@@ -384,9 +384,11 @@ void readingRecommendation (listRak &L) {
         cin >> idRak;
 
         adrRak rakTujuan = findParentById(L, idRak);
-        if (rakTujuan == nullptr) {
-            cout << "ID Rak tidak ditemukan!" << endl;
-            continue;
+        while (rakTujuan == nullptr) {
+            cout << "ID Rak tidak ditemukan! Silahkan input ulang." << endl;
+            cout << "Masukkan ID Rak tujuan: ";
+            cin >> idRak;
+            rakTujuan = findParentById(L, idRak);
         }
         if (!capacityValidation(rakTujuan)) {
             cout << "Kapasitas rak penuh!" << endl;
@@ -407,10 +409,10 @@ void readingRecommendation (listRak &L) {
 }
 void showReadingRecap () {
     cout << "========================================" << endl;
-    cout << "          READING RECAP" << endl;
+    cout << "             READING RECAP" << endl;
     cout << "========================================" << endl;
     cout << endl;
-    cout << "                 COLLECTION OVERVIEW" << endl;
+    cout << "          COLLECTION OVERVIEW" << endl;
     cout << endl;
     cout << "Total Shelves      : " << dataStat.totalRak << endl;
     cout << "Total Ebooks       : " << dataStat.totalEbook << endl;
@@ -419,22 +421,22 @@ void showReadingRecap () {
     cout << "Total Genres       : " << dataStat.totalGenre << endl;
     cout << "Total Authors      : " << dataStat.totalPenulis << endl;
     cout << endl;
-    cout << "------------------------------------------------" << endl;
+    cout << "----------------------------------------" << endl;
     cout << endl;
-    cout << "             MOST COLLECTED GENRES" << endl;
+    cout << "         MOST COLLECTED GENRES" << endl;
     cout << endl;
     if (dataStat.totalGenre == 0) {
         cout << "No genres collected yet." << endl;
     } else {
         for (int i = 0; i < dataStat.totalGenre; i++) {
-            cout << i + 1 << ". " << dataStat.dataGenre[i].namaGenre
-                 << "      : " << dataStat.dataGenre[i].jumlahEbook << " ebooks" << endl;
+            cout << i + 1 << ". " << left << setw(20) << dataStat.dataGenre[i].namaGenre
+                 << " : " << dataStat.dataGenre[i].jumlahEbook << " ebooks" << endl;
         }
     }
     cout << endl;
-    cout << "------------------------------------------------" << endl;
+    cout << "----------------------------------------" << endl;
     cout << endl;
-    cout << "             MOST COLLECTED AUTHORS" << endl;
+    cout << "         MOST COLLECTED AUTHORS" << endl;
     cout << endl;
     if (dataStat.totalPenulis == 0) {
         cout << "No authors collected yet." << endl;
@@ -446,7 +448,7 @@ void showReadingRecap () {
         }
     }
     cout << endl;
-    cout << "------------------------------------------------" << endl;
+    cout << "----------------------------------------" << endl;
 }
 void menuReadingFeatures (listRak &L, readingChallenge &rc, Badge badge[NMAX_BADGE]) {
     int pilihan = -1;
