@@ -408,7 +408,7 @@ void readingRecommendation (listRak &L) {
     }
 }
 void showReadingRecap () {
-    cout << "========================================" << endl;
+    cout << "\n========================================" << endl;
     cout << "             READING RECAP" << endl;
     cout << "========================================" << endl;
     cout << endl;

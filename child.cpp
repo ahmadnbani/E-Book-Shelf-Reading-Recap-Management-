@@ -304,12 +304,12 @@ void searchEbook (listRak L, int pilihan) {
             adrEbook c = findChildById(p, idEbook);
             if (c != nullptr) {
                 cout << "Pencarian   : " << idEbook << endl;
-                cout << "--------------------------------------" << endl;
+                cout << "-----------------------------------------" << endl;
                 cout << "Judul Ebook : " << c->info.judul << endl;
                 cout << "Penulis     : " << c->info.penulis << endl;
                 cout << "Genre       : " << c->info.genre << endl;
                 cout << "Rak         : " << p->info.idRak << " - " << p->info.namaRak << endl;
-                cout << "--------------------------------------" << endl;
+                cout << "-----------------------------------------" << endl;
                 cout << "Ebook ditemukan." << endl;
                 return;
             }
@@ -330,13 +330,13 @@ void searchEbook (listRak L, int pilihan) {
             while (c != nullptr) {
                 if (c->info.judul == judul) {
                     cout << "Pencarian   : " << judul << endl;
-                    cout << "--------------------------------------" << endl;
+                    cout << "-----------------------------------------" << endl;
                     cout << "ID Ebook    : " << c->info.idEbook << endl;
                     cout << "Judul Ebook : " << c->info.judul << endl;
                     cout << "Penulis     : " << c->info.penulis << endl;
                     cout << "Genre       : " << c->info.genre << endl;
                     cout << "Rak         : " << p->info.idRak << " - " << p->info.namaRak << endl;
-                    cout << "--------------------------------------" << endl;
+                    cout << "-----------------------------------------" << endl;
                     cout << "Ebook ditemukan." << endl;
                     found = true;
                 }
@@ -361,7 +361,7 @@ void searchEbook (listRak L, int pilihan) {
             while (c != nullptr) {
                 if (c->info.genre == genre) {
                     ditemukan++;
-                    cout << "--------------------------------------" << endl;
+                    cout << "-----------------------------------------" << endl;
                     cout << "ID Ebook    : " << c->info.idEbook << endl;
                     cout << "Judul Ebook : " << c->info.judul << endl;
                     cout << "Penulis     : " << c->info.penulis << endl;
@@ -371,7 +371,7 @@ void searchEbook (listRak L, int pilihan) {
             }
             p = p->next;
         }
-        cout << "--------------------------------------" << endl;
+        cout << "-----------------------------------------" << endl;
         cout << "Ebook ditemukan." << endl;
         if (ditemukan == 0) {
             cout << "Ebook dengan genre tersebut tidak ditemukan. Silahkan coba lagi." << endl;

@@ -154,6 +154,7 @@ void printParent (listRak L) {
     string garisTipis = string(41, '-');
     string garisKartu = "+" + string(39, '-') + "+";
 
+    cout << endl;
     cout << garisTebal << endl;
     cout << "         E-BOOK SHELF MANAGEMENT" << endl;
     cout << garisTebal << endl;
