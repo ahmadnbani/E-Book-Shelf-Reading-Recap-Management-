@@ -252,6 +252,10 @@ void menuShelfManagement (listRak &L) {
                 getline(cin, deskripsi);
                 cout << "Masukkan kapasitas rak: ";
                 cin >> kapasitas;
+                while (kapasitas <= 0) {
+                    cout << "Kapasitas rak harus lebih dari 0! Silakan input kembali: ";
+                    cin >> kapasitas;
+                }
                 adrRak p = createParent(namaRak, deskripsi, kapasitas);
                 cout << "Pilih lokasi untuk menambahkan rak baru (1: Awal, 2: Tengah, 3: Akhir): ";
                 cin >> pilihanInsertRak;

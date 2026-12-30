@@ -508,6 +508,10 @@ void moveChild (listRak &L, string idEbook, string idRakTujuan, string idRakAsal
     int pilihan;
     cout << "Pilih lokasi untuk menempatkan ebook di rak tujuan (1: Awal, 2: Tengah, 3: Akhir): ";
     cin >> pilihan;
+    while (pilihan < 1 && pilihan > 3) {
+        cout << "Pilihan tidak valid! Silakan input kembali (1: Awal, 2: Tengah, 3: Akhir): ";
+        cin >> pilihan;
+    }
     insertChild(rakTujuan, c, pilihan, false);
     rakAsal->info.jumlahEbook--;
     cout << "Ebook berhasil dipindahkan dari rak " << idRakAsal << " ke rak " << idRakTujuan << "." << endl;
@@ -565,7 +569,10 @@ void menuEbookManagement (listRak &L) {
                 cout << "Masukkan rating ebook: ";
                 cin >> rating;
                 adrEbook c = createChild(L, judul, penulis, genre, deskripsi, totalHal, HalTerbaca, rating);
-                
+                if (c == nullptr) {
+                    break;
+                }
+
                 cout << "Pilih lokasi untuk menambahkan ebook baru (1: Awal, 2: Tengah, 3: Akhir): ";
                 cin >> pilihanInsertEbook;
                 while (pilihanInsertEbook < 1 || pilihanInsertEbook > 3) {
